@@ -1,57 +1,227 @@
-# Project Overview — Dental Clinic Chatbot SaaS
+# Dental Clinic Chatbot — Project Overview
 
-## What This Project Is
+🦷 **AI chatbots for dental clinics**, trained on each clinic's own documents and embedded on their website.
 
-A multi-tenant SaaS that lets dental clinics build and embed an AI-powered
-chatbot on their website. Clinics upload their own documents (FAQs, service
-menus, policies); the chatbot answers patient questions using RAG against
-those documents via the Claude API.
-
-**Target customer:** Dental clinic owners and practice managers in the US.  
-**Pricing:** Free / $49 / $129 / $299 per month (Stripe).  
-**Stack:** Next.js 16 / React 19 / Tailwind v4 (frontend) + FastAPI on Python 3.14 (AI/RAG backend) + Supabase (auth + DB + pgvector) + Claude API.
+> Product name not final: the mockup uses **ChatClinic**, the app metadata uses **DentalBot**.
+> In code, the name is the `APP_NAME` constant.
 
 ---
 
-## Monorepo Structure
+## 📌 Problem (Core Idea)
+
+Dental clinics answer the same patient questions all day:
+
+- "What are your opening hours?"
+- "Do you accept Delta Dental?"
+- "How do I book an emergency appointment?"
+- "Is teeth whitening covered by insurance?"
+
+The answers already exist in the clinic's FAQs, policies and service menus, but patients can't
+easily find them. So they phone, and front-desk staff spend their time on repeat questions.
+
+➡️ **Clinics upload their documents once, and get an AI chatbot on their website that answers
+patients 24/7 from those documents.**
+
+---
+
+## 🧑‍⚕️ Users
+
+| Persona                         | Needs                                                  |
+| ------------------------------- | ------------------------------------------------------ |
+| Clinic owner                    | Sign up, create chatbots, upload docs, manage billing  |
+| Practice manager / receptionist | Invited team member who manages chatbots and documents |
+| Patient (website visitor)       | Quick, accurate answers without calling the clinic     |
+
+Target market: dental clinics in the US. The dashboard is built for **non-technical** owners.
+
+---
+
+## ✨ Core Features
+
+### A) Organisations & Auth
+
+- Email + password sign-up with email verification
+- One organisation per clinic; all data is scoped to the org
+- Owner invites team members by email (roles: `owner`, `member`)
+
+### B) Chatbots
+
+- Each org can have multiple chatbots (e.g. Reception Bot, FAQ Assistant)
+- Status: **Active** or **Draft**
+- Configure, copy the embed code, view analytics
+
+### C) Documents
+
+- Upload FAQs, policies and service menus (PDF / TXT, max 10 MB)
+- Uploaded documents are parsed, chunked and embedded automatically
+
+### D) Chat Widget
+
+- Embeddable script/iframe for the clinic's website
+- Streams answers in real time
+
+### E) Dashboard & Analytics
+
+- Stats: chatbots, conversations this month, avg. response time, documents
+- Per-chatbot conversation trends and a recent activity feed
+
+### F) AI
+
+- **RAG:** answers are grounded in the clinic's own documents
+- Claude API for answers (model set by `ANTHROPIC_MODEL`, default `claude-opus-5-5`)
+- Voyage AI for embeddings (Claude has no embeddings API); vectors stored in Supabase pgvector
+
+---
+
+## 🧱 Tech Stack
+
+| Category   | Choice                                                    |
+| ---------- | --------------------------------------------------------- |
+| Frontend   | **Next.js 16** (App Router, React 19, Cache Components)   |
+| Backend    | **FastAPI** (Python 3.14)                                 |
+| Language   | TypeScript (web), Python (api)                            |
+| Database   | Supabase Postgres + pgvector, managed by the Supabase CLI |
+| Auth       | Supabase Auth via `@supabase/ssr` (cookie sessions)       |
+| CSS / UI   | Tailwind CSS v4 + shadcn/ui, Inter, lucide-react          |
+| AI         | Claude API (answers) + Voyage AI (embeddings)             |
+| Email      | Supabase (verification) + Resend (invites)                |
+| Payments   | Stripe (Checkout + Customer Portal)                       |
+| Deployment | Vercel (web) · Railway (api) · Supabase (db)              |
+
+---
+
+## 🗂️ Monorepo Structure
 
 ```
 /dental-chatbot
   /apps
-    /web          Next.js 16 App Router — UI, auth flows, dashboard, embed widget
-    /api          FastAPI — RAG pipeline, Claude API calls, document ingestion
-  /supabase       Supabase CLI project: config.toml + migrations/ (created by `supabase init`)
+    /web          Next.js — UI, auth flows, dashboard, embed widget
+    /api          FastAPI — business logic, RAG pipeline, Claude API calls
+  /supabase       Supabase CLI project: config.toml + migrations/   (not created yet)
   /docs
-    /context      Project overview, AI workflow, coding standards, current feature tracker
-    /specs        Feature specs (one markdown file per slice)
-  docker-compose.yml   (empty placeholder)
+    /context      Project overview, AI workflow, coding standards, current feature
+    /specs        Feature specs (one per slice / phase)
+    /research     Prototype prompts
+    /screenshots  Design mockups
   CLAUDE.md
 ```
 
-Planned, not yet created: `/supabase`, `/packages/shared-types`, `.env.example` files, `apps/api/main.py`.
-
-Each app has its own `CLAUDE.md` with app-specific patterns, commands and env vars.
+Each app has its own `CLAUDE.md` with app-specific patterns, commands and env vars.  
+Planned, not yet created: `/supabase`, `.env.example` files, `apps/api/main.py`, `docker-compose.yml` contents.
 
 ---
 
-## Architecture
+## 🔌 Architecture
 
-- `/apps/web` is the user-facing product. Sign-up, login and logout go straight to
-  Supabase Auth from Server Actions; sessions live in cookies (`@supabase/ssr`).
-- `/apps/api` owns business logic, writes, RAG, embeddings and Claude API calls. It never
-  serves HTML. It validates the Supabase access token on every protected request
-  (see `apps/api/CLAUDE.md` → Auth Dependency).
-- **Data flow:** reads go from Next.js directly to Supabase under RLS; writes, business
-  logic and AI go through FastAPI. Full rule: `coding-standards.md` → Data Fetching.
+Next.js (Vercel) serves the dashboard; the chat widget runs on clinic websites. Both talk to
+FastAPI (Railway), which calls Claude, Voyage AI and Resend. Supabase holds the data and vectors.
+Diagrams for the system, auth flow and RAG flow are in `architecture.md`.
+
+**Rules that matter:**
+
+- **Reads:** Next.js reads Supabase directly with the user's session; RLS limits results to their org.
+- **Writes, business logic and AI** go through FastAPI. Full rule: `coding-standards.md` → Data Fetching.
 - **RLS is not a safety net for FastAPI.** The API uses the service-role key, which bypasses
   RLS, so every API query must filter by the caller's `org_id` explicitly.
-- The apps share no code (TS vs Python). For TS types of API responses, generate them
-  from FastAPI's OpenAPI schema (`/openapi.json`) rather than hand-copying Pydantic models.
-- Deployed independently: Vercel (web) + Railway (api) + Supabase (managed DB).
+- The apps share no code. TS types for API responses are generated from FastAPI's
+  `/openapi.json`, not hand-copied.
 
 ---
 
-## Feature Build Order (Slices)
+## 🗄️ Data Model
+
+> Starting point; **it will evolve**. Each slice's spec holds the exact SQL and is the source of truth.
+
+| Table                    | Purpose                                          | Defined in               |
+| ------------------------ | ------------------------------------------------ | ------------------------ |
+| `organisations`          | One per clinic; name, slug, `plan_tier`          | `01-auth.md`             |
+| `users`                  | Profile per `auth.users` row; `org_id`, `role`   | `01-auth.md`             |
+| `invites`                | Pending team invites (hashed tokens, 48h expiry) | `01-auth.md`             |
+| `chatbots`               | Chatbots per org                                 | slice 02 (planned)       |
+| `documents`              | Uploaded files per chatbot                       | slice 02 (planned)       |
+| document chunks          | Text chunks + embeddings (pgvector)              | slice 03 (planned)       |
+| conversations / messages | Widget chats, for analytics and activity         | slices 04 / 06 (planned) |
+
+**Database rules:**
+
+- RLS on every table. Default deny; explicit allow policies only.
+- Schema changes are Supabase CLI migrations in `/supabase/migrations/<timestamp>_<name>.sql`.
+  Postgres functions (triggers, RLS helpers, pgvector RPCs) live there too.
+  Internal functions go in the `private` schema.
+- No raw SQL in application code outside of migrations. Use the Supabase client.
+
+---
+
+## 💰 Monetization
+
+| Plan    | Price   | Limits & features   |
+| ------- | ------- | ------------------- |
+| Free    | $0/mo   | Defined in slice 05 |
+| Starter | $49/mo  | Defined in slice 05 |
+| Pro     | $129/mo | Defined in slice 05 |
+| Agency  | $299/mo | Defined in slice 05 |
+
+> Stripe Checkout + Customer Portal. Webhooks update `organisations.plan_tier`.
+
+---
+
+## 🎨 UI / UX
+
+- Clean, professional, trustworthy B2B SaaS for non-technical clinic owners
+- Inspired by **Linear, Stripe Dashboard, Intercom**
+- Light mode only for v1 (no dark mode)
+- White cards on a slate-50 background, indigo-600 accent, Inter font
+- Data-focused and information-dense, but not cluttered; no decorative illustrations
+
+### Layout
+
+- **Collapsible dark sidebar** (slate-900): nav, plan card + Upgrade, org and user block
+- **Top bar:** page title, search (Ctrl/⌘+K), notifications, user menu
+- Dashboard: stat cards → chatbot card grid → recent activity
+
+### Responsive
+
+- Sidebar: expanded on desktop, icons only on tablet, drawer on mobile
+- Card grid goes 3 → 2 → 1 columns; touch-friendly actions
+
+**Design reference:** `docs/screenshots/dashboard-mockup.png` (prompt: `docs/research/dashboard-prototype.md`).
+It doesn't need to be pixel-perfect; use it as a base.
+
+---
+
+## 🛠️ Development Workflow
+
+- Specs first: each slice or phase has a spec in `docs/specs/`. Implement against it; if code
+  must diverge, update the spec.
+- Track work in `docs/context/current-feature.md`. Workflow, branching and commit rules are in
+  `ai-interaction.md`.
+- One branch per feature, and a PR for every slice, even as a solo dev:
+
+```
+git switch -c feature/01-auth
+```
+
+- Never commit `.env` files (`.env` for api, `.env.local` for web; both gitignored).
+  `SUPABASE_SERVICE_ROLE_KEY` is server-only, never in `NEXT_PUBLIC_*`.
+
+Running locally, Supabase CLI commands, testing and deployment: see `dev-setup.md`.
+
+---
+
+## 🧭 Roadmap
+
+Build in order. Each slice is shippable. Don't start slice N+1 until slice N passes its
+acceptance criteria.
+
+### **Dashboard UI** (mock data; can be built before auth)
+
+| Phase | Scope                                 | Spec                                 |
+| ----- | ------------------------------------- | ------------------------------------ |
+| 1     | Shell, routes, design system          | `docs/specs/dashboard-ui-phase-1.md` |
+| 2     | Dashboard home: stats + chatbot cards | `docs/specs/dashboard-ui-phase-2.md` |
+| 3     | Activity feed, search, menus, polish  | `docs/specs/dashboard-ui-phase-3.md` |
+
+### **MVP slices**
 
 | #   | Slice                                     | Spec                            | Status |
 | --- | ----------------------------------------- | ------------------------------- | ------ |
@@ -62,99 +232,15 @@ Each app has its own `CLAUDE.md` with app-specific patterns, commands and env va
 | 5   | Stripe Billing — Plans + Usage Gates      | docs/specs/05-stripe-billing.md | —      |
 | 6   | Analytics Dashboard                       | docs/specs/06-analytics.md      | —      |
 
-Build slices in order. Each slice is shippable. Do not start slice N+1 until
-slice N passes its acceptance criteria. Specs are the source of truth: implement
-against the spec, and if code must diverge, update the spec.
+### **Out of scope for v1**
+
+OAuth / social login, SSO, MFA, dark mode, audit logs, and org deletion.
 
 ---
 
-## Running Locally
+## 📌 Status
 
-### Prerequisites
-
-- Node.js 20.9+ (Next.js 16 minimum)
-- Python 3.11+ (the local venv uses 3.14)
-- A Supabase project (get URL + keys from supabase.com)
-- An Anthropic API key
-- Docker, only for running Supabase locally
-
-### Start both apps
-
-```bash
-# Terminal 1 — Next.js
-cd apps/web
-npm install
-cp .env.local.example .env.local   # fill in Supabase keys
-npm run dev                         # runs on http://localhost:3000
-
-# Terminal 2 — FastAPI
-cd apps/api
-python -m venv venv
-venv\Scripts\Activate.ps1          # Windows PowerShell; macOS/Linux: source venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env               # fill in Supabase + Anthropic keys
-fastapi dev main.py                # runs on http://localhost:8000
-```
-
-Docker Compose (`docker compose up`) is not set up yet; `docker-compose.yml` is empty.
-
----
-
-## Database
-
-- Schema is managed with the Supabase CLI (`npx supabase …`, run from the repo root).
-  Migrations live in `/supabase/migrations/<timestamp>_<name>.sql`. Not created yet: run
-  `npx supabase init` once, then `npx supabase link --project-ref <ref>`.
-  - New migration: `npx supabase migration new <name>`
-  - Apply locally (needs Docker): `npx supabase start`, then `npx supabase db reset`
-  - Apply to the linked project: `npx supabase db push`
-  - Never edit a migration that has already been pushed; add a new one.
-- Postgres functions (triggers, RLS helpers, pgvector search RPCs) also live in migrations.
-  Put internal ones in the `private` schema so the Data API can't call them.
-- RLS is enabled on every table. Default deny. Explicit allow policies only.
-- No raw SQL in application code outside of migrations. Use the Supabase client.
-
----
-
-## Environment Variables
-
-- All secrets live in `.env` (api) / `.env.local` (web), both gitignored. See each app's
-  `CLAUDE.md` for the full list.
-- Never log or return secrets in API responses.
-- `SUPABASE_SERVICE_ROLE_KEY` is server-side only — never in `NEXT_PUBLIC_*` vars.
-
----
-
-## Testing
-
-- FastAPI: Pytest. One test file per router in `/apps/api/tests/`.
-- Next.js: Vitest + React Testing Library for components. Playwright for E2E auth flows.
-- None of these test tools are installed yet; add them when the first slice needs them.
-- Every spec's acceptance criteria maps 1:1 to a test.
-
----
-
-## Git
-
-Branching and commit rules are in `ai-interaction.md`. In addition:
-
-- Never commit `.env` files.
-- Open a PR for every slice, even as a solo dev. It forces a review pass.
-
----
-
-## **Design Reference**
-
-See `@context/screenshots/dashboard-mockup.png` for the main dashboard design. It does not have to be pixel perfect. Use it as a base.
-
----
-
-## Deployment
-
-| App         | Platform           | Trigger                         |
-| ----------- | ------------------ | ------------------------------- |
-| `/apps/web` | Vercel             | Push to `main`                  |
-| `/apps/api` | Railway            | Push to `main`                  |
-| Database    | Supabase (managed) | `npx supabase db push` (manual) |
-
-Production URLs are set as environment variables in the Vercel and Railway dashboards.
+- In planning
+- Next.js app scaffolded and cleaned up; FastAPI venv and dependencies installed
+- Specs drafted: `01-auth.md`, dashboard UI phases 1–3
+- Next: dashboard UI phase 1, or `supabase init` + slice 01
