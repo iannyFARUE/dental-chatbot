@@ -182,20 +182,20 @@ apps/web/
 
 ## Acceptance Criteria
 
-- [ ] `/dashboard` matches the mockup layout: header, 4 stat cards, chatbot grid
-- [ ] Greeting shows the right part of day for the viewer's local time, with no hydration warning
-- [ ] Stat cards show the value, the coloured icon tile and the delta. A negative delta renders red.
-- [ ] Chatbot grid is 3 / 2 / 1 columns at 1536+ / 768–1535 / < 768px
-- [ ] Each card shows the name, the correct badge colours (Active green, Draft grey), counts,
+- [x] `/dashboard` matches the mockup layout: header, 4 stat cards, chatbot grid
+- [x] Greeting shows the right part of day for the viewer's local time, with no hydration warning
+- [x] Stat cards show the value, the coloured icon tile and the delta. A negative delta renders red.
+- [x] Chatbot grid is 3 / 2 / 1 columns at 1536+ / 768–1535 / < 768px
+- [x] Each card shows the name, the correct badge colours (Active green, Draft grey), counts,
       sparkline and three actions
-- [ ] Draft bot's sparkline is a flat line
-- [ ] **Configure** and **Analytics** go to the right routes for that chatbot's id
-- [ ] **Embed code** copies a snippet containing the chatbot id and shows "Embed code copied!"
-- [ ] Hovering a card lifts it. With reduced motion enabled, it doesn't move.
-- [ ] Each section shows its own skeleton while loading, and the layout doesn't shift when data arrives
-- [ ] An empty chatbot list shows the "Create your first chatbot" card
-- [ ] Icon-only buttons and the sparkline have accessible labels
-- [ ] `npm run build` and `npm run lint` pass
+- [x] Draft bot's sparkline is a flat line
+- [x] **Configure** and **Analytics** go to the right routes for that chatbot's id
+- [x] **Embed code** copies a snippet containing the chatbot id and shows "Embed code copied!"
+- [x] Hovering a card lifts it. With reduced motion enabled, it doesn't move.
+- [x] Each section shows its own skeleton while loading, and the layout doesn't shift when data arrives
+- [x] An empty chatbot list shows the "Create your first chatbot" card
+- [x] Icon-only buttons and the sparkline have accessible labels
+- [x] `npm run build` and `npm run lint` pass
 
 ---
 
