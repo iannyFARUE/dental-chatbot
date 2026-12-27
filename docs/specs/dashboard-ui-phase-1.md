@@ -207,20 +207,20 @@ apps/web/
 
 ## Acceptance Criteria
 
-- [ ] `npx shadcn@latest init` is done, and the listed components exist in `components/ui/`
-- [ ] Inter is the body font, and the colours match the token table (spot-check against the mockup)
-- [ ] All 8 routes render inside the shell, with the correct browser tab title (`<Page> · <APP_NAME>`)
-- [ ] Clicking each sidebar item navigates there and highlights it with an indigo left border
-- [ ] `/dashboard/chatbots/abc` highlights **Chatbots**, not Dashboard
-- [ ] Sidebar collapses and expands smoothly at ≥ 1024px, and stays that way after a reload
-- [ ] 768–1023px: sidebar is icon-only, and hovering an icon shows its label as a tooltip
-- [ ] < 768px: sidebar is hidden, and the hamburger opens it as a sheet that closes on navigation
-- [ ] Top bar shows today's date in the viewer's timezone, the current page title, the search
+- [x] `npx shadcn@latest init` is done, and the listed components exist in `components/ui/`
+- [x] Inter is the body font, and the colours match the token table (spot-check against the mockup)
+- [x] All 8 routes render inside the shell, with the correct browser tab title (`<Page> · <APP_NAME>`)
+- [x] Clicking each sidebar item navigates there and highlights it with an indigo left border
+- [x] `/dashboard/chatbots/abc` highlights **Chatbots**, not Dashboard
+- [x] Sidebar collapses and expands smoothly at ≥ 1024px, and stays that way after a reload
+- [x] 768–1023px: sidebar is icon-only, and hovering an icon shows its label as a tooltip
+- [x] < 768px: sidebar is hidden, and the hamburger opens it as a sheet that closes on navigation
+- [x] Top bar shows today's date in the viewer's timezone, the current page title, the search
       field (icon on mobile), the bell and the avatar
-- [ ] Sidebar footer shows the plan card (hidden in icon mode) and the org and user names
-- [ ] No component imports from `lib/mock/` (only `lib/data/` does)
-- [ ] The page never scrolls horizontally at 375px width
-- [ ] `npm run build` and `npm run lint` pass
+- [x] Sidebar footer shows the plan card (hidden in icon mode) and the org and user names
+- [x] No component imports from `lib/mock/` (only `lib/data/` does)
+- [x] The page never scrolls horizontally at 375px width
+- [x] `npm run build` and `npm run lint` pass
 
 ---
 

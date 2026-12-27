@@ -3,7 +3,7 @@
 @AGENTS.md
 
 Next.js 16 differs from older training data. Before writing Next.js code, check the
-installed docs in `node_modules/next/dist/docs/` (e.g. `01-app/02-guides/upgrading/version-16.md`).
+installed docs in `node_modules/next/dist/docs/` (e.g. `app/guides/upgrading/version-16.md`).
 
 ## What This App Does
 
