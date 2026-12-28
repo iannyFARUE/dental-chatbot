@@ -2,8 +2,8 @@
 
 🦷 **AI chatbots for dental clinics**, trained on each clinic's own documents and embedded on their website.
 
-> Product name not final: the mockup uses **ChatClinic**, the app metadata uses **DentalBot**.
-> In code, the name is the `APP_NAME` constant.
+> Product name not final: the app currently uses **ChatClinic**.
+> In code, the name is the `APP_NAME` constant (`apps/web/lib/constants.ts`).
 
 ---
 
@@ -213,19 +213,19 @@ Running locally, Supabase CLI commands, testing and deployment: see `dev-setup.m
 Build in order. Each slice is shippable. Don't start slice N+1 until slice N passes its
 acceptance criteria.
 
-### **Dashboard UI** (mock data; can be built before auth)
+### **Dashboard UI** (mock data)
 
-| Phase | Scope                                 | Spec                                 |
-| ----- | ------------------------------------- | ------------------------------------ |
-| 1     | Shell, routes, design system          | `docs/specs/dashboard-ui-phase-1.md` |
-| 2     | Dashboard home: stats + chatbot cards | `docs/specs/dashboard-ui-phase-2.md` |
-| 3     | Activity feed, search, menus, polish  | `docs/specs/dashboard-ui-phase-3.md` |
+| Phase | Scope                                 | Spec                                 | Status |
+| ----- | ------------------------------------- | ------------------------------------ | ------ |
+| 1     | Shell, routes, design system          | `docs/specs/dashboard-ui-phase-1.md` | Done   |
+| 2     | Dashboard home: stats + chatbot cards | `docs/specs/dashboard-ui-phase-2.md` | Done   |
+| 3     | Activity feed, search, menus, polish  | `docs/specs/dashboard-ui-phase-3.md` | Done   |
 
 ### **MVP slices**
 
 | #   | Slice                                     | Spec                            | Status |
 | --- | ----------------------------------------- | ------------------------------- | ------ |
-| 1   | Auth & Organisation Setup                 | docs/specs/01-auth.md           | Draft  |
+| 1   | Auth & Organisation Setup                 | docs/specs/01-auth.md           | Next   |
 | 2   | Onboarding — Create Chatbot + Upload Docs | docs/specs/02-onboarding.md     | —      |
 | 3   | RAG Pipeline — Ingest → Embed → Query     | docs/specs/03-rag-pipeline.md   | —      |
 | 4   | Chat Widget — Embeddable iframe/script    | docs/specs/04-chat-widget.md    | —      |
@@ -240,7 +240,13 @@ OAuth / social login, SSO, MFA, dark mode, audit logs, and org deletion.
 
 ## 📌 Status
 
-- In planning
-- Next.js app scaffolded and cleaned up; FastAPI venv and dependencies installed
-- Specs drafted: `01-auth.md`, dashboard UI phases 1–3
-- Next: dashboard UI phase 1, or `supabase init` + slice 01
+_Last updated: 2026-12-27_
+
+- **Done:** dashboard UI phases 1–3. The dashboard home, sidebar, top bar, search palette and menus
+  work on mock data from `apps/web/lib/data/`.
+- **Placeholders:** the chatbots, documents, analytics and settings pages show "Coming soon". Sign out
+  is disabled until slice 01, and the embed snippet is a stand-in until slice 04.
+- **Not started:** the backend. `apps/api` only has its venv and dependencies, and `/supabase` doesn't
+  exist yet.
+- **Next:** slice 01, Auth & Organisation Setup (`docs/specs/01-auth.md`, drafted), starting with
+  `supabase init`.

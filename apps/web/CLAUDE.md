@@ -26,7 +26,9 @@ zod              Schema validation on forms
 react-hook-form  Form state management
 ```
 
-Only `next`, `react`, `react-dom` and Tailwind are installed so far. Do **not** install
+Installed so far: `next`, `react`, `react-dom`, Tailwind, and shadcn/ui with its supporting packages
+(`radix-ui`, `lucide-react`, `sonner`, `cmdk`). The Supabase, Stripe, `zod` and `react-hook-form`
+packages are added by the slices that need them. Do **not** install
 `@supabase/auth-helpers-nextjs` — it is deprecated in favour of `@supabase/ssr`.
 
 ---
