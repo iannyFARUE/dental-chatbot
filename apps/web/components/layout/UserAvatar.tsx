@@ -6,7 +6,7 @@ interface UserAvatarProps {
 
 export function UserAvatar({ initials }: UserAvatarProps) {
   return (
-    <Avatar>
+    <Avatar aria-hidden>
       <AvatarFallback className="bg-primary text-xs font-semibold text-primary-foreground">
         {initials}
       </AvatarFallback>

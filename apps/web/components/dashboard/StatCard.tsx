@@ -19,19 +19,19 @@ export function StatCard({ stat }: StatCardProps) {
 
   return (
     <Card className="gap-3 border p-4 shadow-sm ring-0 2xl:p-5">
-      <div className="flex items-start justify-between gap-2">
+      <p className="sr-only">{`${stat.label}, ${stat.value}, ${stat.delta.spokenLabel} vs last month`}</p>
+      <div className="flex items-start justify-between gap-2" aria-hidden>
         <div className="flex min-w-0 flex-col gap-1">
           <p className="text-xs text-muted-foreground">{stat.label}</p>
           <p className="text-2xl font-semibold tracking-tight">{stat.value}</p>
         </div>
         <div
           className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg", iconClassName)}
-          aria-hidden
         >
           <Icon className="size-5" />
         </div>
       </div>
-      <p className="text-xs text-muted-foreground">
+      <p className="text-xs text-muted-foreground" aria-hidden>
         <span className={cn("font-medium", stat.delta.isPositive ? "text-green-700" : "text-red-600")}>
           {stat.delta.label}
         </span>{" "}

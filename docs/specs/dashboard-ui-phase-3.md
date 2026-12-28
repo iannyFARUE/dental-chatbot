@@ -161,7 +161,7 @@ apps/web/
 2. **Activity component (Cache Components).** React keeps hidden routes mounted with
    `<Activity>`. That means `RelativeTime`'s interval must be cleared in its effect cleanup, and the
    palette and menus must close on route change.
-3. **No new dependencies.** Everything here uses shadcn and `lucide-react`. Don't add an animation
+3. **No new dependencies** beyond `cmdk`, which shadcn's `command` installs. Everything else uses shadcn and `lucide-react`. Don't add an animation
    library; Tailwind transitions are enough.
 4. **Real data later.**
    - Activity → `conversations`/`messages` tables (slice 03/04)
@@ -175,34 +175,34 @@ apps/web/
 
 ### Activity feed
 
-- [ ] Recent activity card appears below the chatbot grid with 4 mock items, newest first
-- [ ] Relative times are correct and update without a reload
-- [ ] Long questions truncate to one line, and the full text shows on hover
-- [ ] Empty and skeleton states render correctly
+- [x] Recent activity card appears below the chatbot grid with 4 mock items, newest first
+- [x] Relative times are correct and update without a reload
+- [x] Long questions truncate to one line, and the full text shows on hover
+- [x] Empty and skeleton states render correctly
 
 ### Top bar
 
-- [ ] Ctrl+K / ⌘+K and clicking the search field both open the palette
-- [ ] The palette searches pages, chatbots and actions, and navigates on Enter
-- [ ] The bell shows the unread dot, and "Mark all as read" clears it
-- [ ] The user menu opens from both the top bar avatar and the sidebar `…`, with the listed items
+- [x] Ctrl+K / ⌘+K and clicking the search field both open the palette
+- [x] The palette searches pages, chatbots and actions, and navigates on Enter
+- [x] The bell shows the unread dot, and "Mark all as read" clears it
+- [x] The user menu opens from both the top bar avatar and the sidebar `…`, with the listed items
 - [ ] Sign out works once slice 01 is merged, and is disabled with an explanation before that
 
 ### Plan
 
-- [ ] The plan badge and price come from `getOrganisation()`, and changing the mock tier updates both
-- [ ] Upgrade goes to `/dashboard/settings#billing`, and is hidden on the Agency plan
+- [x] The plan badge and price come from `getOrganisation()`, and changing the mock tier updates both
+- [x] Upgrade goes to `/dashboard/settings#billing`, and is hidden on the Agency plan
 
 ### Polish & accessibility
 
-- [ ] With reduced motion enabled, there's no card lift or sidebar width animation
-- [ ] Every interactive element has a visible focus ring, and the skip link works
-- [ ] Keyboard-only walkthrough: you can open and close the sidebar sheet, palette, notifications
+- [x] With reduced motion enabled, there's no card lift or sidebar width animation
+- [x] Every interactive element has a visible focus ring, and the skip link works
+- [x] Keyboard-only walkthrough: you can open and close the sidebar sheet, palette, notifications
       and user menu, and trigger every card action
-- [ ] No horizontal scroll at 375–1920px; touch targets are ≥ 40px on mobile
-- [ ] The listed colour pairs pass WCAG AA contrast
-- [ ] Lighthouse accessibility score ≥ 95 on `/dashboard`
-- [ ] `npm run build` and `npm run lint` pass
+- [x] No horizontal scroll at 375–1920px; touch targets are ≥ 40px on mobile
+- [x] The listed colour pairs pass WCAG AA contrast
+- [x] Lighthouse accessibility score ≥ 95 on `/dashboard`
+- [x] `npm run build` and `npm run lint` pass
 
 ---
 

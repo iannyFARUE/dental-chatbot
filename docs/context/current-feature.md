@@ -26,3 +26,7 @@
   and the chatbot card grid with status badges, sparklines and Configure / Embed code / Analytics
   actions. Each section has its own loading skeleton, and there's an empty state for no chatbots. Data
   is still mock-backed, and the embed snippet is a placeholder until slice 04.
+- **2026-12-27: Dashboard UI, Phase 3 (Activity Feed, Top Bar & Polish).** Added the recent activity
+  feed, search palette (Ctrl/⌘+K), notifications menu, user menu, plan tiers in `lib/plans.ts` and a
+  skip link, plus an accessibility and responsive pass (Lighthouse accessibility 100). Added `cmdk`
+  through shadcn's `command`. Sign out stays disabled until slice 01.

@@ -43,7 +43,7 @@ export function AppSidebar({ user, organisation }: AppSidebarProps) {
         <SidebarNav />
       </SidebarContent>
       <SidebarFooter className="border-t border-sidebar-border">
-        <SidebarPlanCard plan={organisation.plan} />
+        <SidebarPlanCard planTier={organisation.planTier} />
         <SidebarUserBlock user={user} organisationName={organisation.name} />
       </SidebarFooter>
     </Sidebar>
@@ -85,7 +85,7 @@ function SidebarNav() {
                     asChild
                     isActive={isActive}
                     tooltip={item.title}
-                    className="relative h-10 before:absolute before:inset-y-0 before:left-0 before:w-0.5 data-active:before:bg-sidebar-primary"
+                    className="relative h-10 before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-sidebar-primary before:opacity-0 before:transition-opacity data-active:before:opacity-100 motion-reduce:before:transition-none"
                   >
                     <Link
                       href={item.href}
