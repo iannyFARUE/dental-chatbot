@@ -6,6 +6,7 @@ export interface CurrentUser {
   shortName: string; // used in greetings, e.g. "Dr. Chen"
   email: string;
   initials: string;
+  role: "owner" | "member";
 }
 
 export interface Organisation {

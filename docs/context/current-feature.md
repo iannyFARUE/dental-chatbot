@@ -2,18 +2,119 @@
 
 <!-- Feature name and short description   -->
 
+**Slice 01: Auth & Organisation Setup.** A clinic owner can sign up, verify their email, and land on a
+dashboard scoped to their organisation. Every later slice assumes an authenticated user with an org
+context in scope.
+
+**Spec:** `docs/specs/01-auth.md` (source of truth for the SQL, code samples and API contracts)
+
 ## Status
 
 <!--  Not Started | In Progress | Completed
 -->
 
+In Progress
+
 ## Goals
 
 <!-- Goals and requirements -->
 
+### User stories
+
+- **U1:** Clinic owner signs up with email + password
+- **U2:** Clinic owner receives a verification email
+- **U3:** Clinic owner logs in and is redirected to their org dashboard
+- **U4:** Clinic owner invites a team member by email
+- **U5:** Team member accepts an invite and sets a password
+- **U6:** Any user logs out
+
+### Scope
+
+**Database** (one migration, `auth_and_orgs`)
+
+- Tables `organisations`, `users` and `invites`, with indexes
+- `private` schema helpers: `current_org_id()`, `unique_org_slug()`
+- `handle_new_user()` trigger on `auth.users`: creates the org and profile, or accepts an invite, in
+  the same transaction as sign-up
+- RLS on every table; members can only read their own org and its users
+
+**Web** (`apps/web`)
+
+- Pages: `/auth/signup`, `/auth/login`, `/auth/verify-email`, `/auth/accept-invite`
+- `/auth/confirm` route handler (`verifyOtp`)
+- Server Actions `signUp`, `signIn`, `signOut` in `actions/auth.ts`, validated with Zod
+- Supabase server client: `lib/supabase-server.ts` (no browser client; session cookies are httpOnly)
+- Invite form on `/dashboard/settings`, owners only
+- `proxy.ts` for session refresh and route protection; `dashboard/layout.tsx` re-checks the user
+
+**API** (`apps/api`, under `/api/v1/auth/`)
+
+- `GET /me`: current user + org
+- `POST /invite`: owner only; emails a 48h invite link through Resend
+- `POST /accept-invite`: creates the member account from an invite token
+
+### Acceptance criteria
+
+**Happy path**
+
+- [x] User signs up → receives verification email → clicks link → lands on `/dashboard`
+- [x] Signing up creates exactly one `organisations` row and one `public.users` row with `role = 'owner'`
+- [x] User logs in with verified email → lands on `/dashboard` with org context from `/api/v1/auth/me`
+- [x] Unverified user attempts login → sees "Please verify your email first"
+- [ ] Owner sends invite → invitee receives email → accepts → lands on `/dashboard` as `member`
+- [x] Log out clears the session cookie and redirects to `/auth/login`
+
+**Security**
+
+- [x] `/dashboard/*` redirects to `/auth/login` when there is no user, both in proxy and in the dashboard layout
+- [x] No access or refresh token appears in any JSON response, `localStorage` or client JS
+- [x] `SUPABASE_SERVICE_ROLE_KEY` is never returned in any API response or exposed via `NEXT_PUBLIC_*`
+- [x] Invite tokens are stored only as hashes
+- [x] RLS prevents cross-org reads. Test with two orgs using each user's own session (not the service role).
+- [x] `private.*` functions can't be called through the Supabase Data API
+
+**Edge cases**
+
+- [x] Signing up with an already-registered email shows the same "check your inbox" screen (no enumeration, no 500)
+- [x] Org slug collision (two orgs with the same name) → `-2`, `-3` etc.
+- [x] Inviting an email that is already in the org, or already has a pending invite, returns 409
+- [x] An expired or already-used invite token returns 410
+
+### Definition of done
+
+- [ ] All acceptance criteria checked off
+- [x] Migration applies cleanly with `npx supabase db reset`
+- [x] FastAPI endpoints tested with Pytest (happy path + key error cases, Supabase mocked)
+- [x] RLS tested with two orgs using real user sessions
+- [ ] Next.js auth flow tested manually end-to-end in dev
+- [x] `npm run build` and `npm run lint` pass
+- [ ] Deployed to Vercel + Railway with env vars set
+- [x] No `console.log` or `print` of tokens or passwords anywhere in the codebase
+
 ## Notes
 
 <!-- Any extra notes -->
+
+- **Progress:** built and passing against local Supabase. Remaining: a real invite email through Resend
+  (tested with a stand-in so far), the hosted Supabase project settings, and deployment.
+
+- **Order:** migration first (`supabase init`, then write and apply it), then build the UI.
+- **Sign-up and login don't go through FastAPI.** Server Actions call Supabase directly, so tokens stay
+  in cookies.
+- **Use `getUser()`, not `getSession()`**, for auth checks; `getSession()` doesn't verify the token.
+- **FastAPI uses the service role, which bypasses RLS**, so every query must filter by `org_id`.
+- **FastAPI auth:** use the shared `get_current_user` in `apps/api/core/dependencies.py`. No
+  `SUPABASE_JWT_SECRET`.
+- **Cache Components:** anything that reads the session is dynamic. Wrap it in `<Suspense>` and keep it
+  out of `"use cache"` scopes.
+- **Slug race:** two simultaneous sign-ups with the same org name can collide and one fails. Acceptable
+  for v1; the user can retry.
+- **Supabase settings:** "Confirm email" on, password policy (min 8, lowercase, uppercase, digits), Site
+  URL and redirect allow list, and the Confirm signup template link pointed at `/auth/confirm`. Custom
+  SMTP (Resend) before launch.
+- **Env vars:** listed in the spec for `apps/web/.env.local` and `apps/api/.env`.
+- **Out of scope:** OAuth, SSO/SAML, password reset (slice 1b, before launch), MFA, audit logs, org
+  deletion / user removal, editing profile or org name.
 
 ## History
 

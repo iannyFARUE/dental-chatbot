@@ -1,25 +1,9 @@
 import type {
   ActivityItem,
   Chatbot,
-  CurrentUser,
   DashboardStat,
   Notification,
-  Organisation,
 } from "@/types/dashboard";
-
-export const MOCK_CURRENT_USER: CurrentUser = {
-  id: "user-1",
-  name: "Dr. Sarah Chen",
-  shortName: "Dr. Chen",
-  email: "sarah.chen@brightsmile.example",
-  initials: "SC",
-};
-
-export const MOCK_ORGANISATION: Organisation = {
-  id: "org-1",
-  name: "Bright Smile Dental Group",
-  planTier: "starter",
-};
 
 export const MOCK_DASHBOARD_STATS: DashboardStat[] = [
   {

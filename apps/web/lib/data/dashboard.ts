@@ -1,12 +1,12 @@
 import { connection } from "next/server";
+import { getMe } from "@/lib/data/auth";
 import {
   createMockActivity,
   createMockNotifications,
   MOCK_CHATBOTS,
-  MOCK_CURRENT_USER,
   MOCK_DASHBOARD_STATS,
-  MOCK_ORGANISATION,
 } from "@/lib/mock/dashboard";
+import { getInitials, getShortName } from "@/lib/names";
 import type {
   ActivityItem,
   Chatbot,
@@ -16,15 +16,25 @@ import type {
   Organisation,
 } from "@/types/dashboard";
 
-// Mock-backed for now. The signatures match the future Supabase reads.
-
 export async function getCurrentUser(): Promise<CurrentUser> {
-  return MOCK_CURRENT_USER;
+  const me = await getMe();
+  const name = me.full_name?.trim() || me.email;
+  return {
+    id: me.id,
+    name,
+    shortName: getShortName(name),
+    email: me.email,
+    initials: getInitials(name),
+    role: me.role,
+  };
 }
 
 export async function getOrganisation(): Promise<Organisation> {
-  return MOCK_ORGANISATION;
+  const { org } = await getMe();
+  return { id: org.id, name: org.name, planTier: org.plan_tier };
 }
+
+// Everything below is mock-backed for now. The signatures match the future Supabase reads.
 
 export async function getDashboardStats(): Promise<DashboardStat[]> {
   return MOCK_DASHBOARD_STATS;

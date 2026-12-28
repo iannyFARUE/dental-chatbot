@@ -1,8 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useTransition, type ReactNode } from "react";
 import Link from "next/link";
 import { Building2, CreditCard, LogOut, User, type LucideIcon } from "lucide-react";
+import { toast } from "sonner";
+import { signOut } from "@/actions/auth";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +13,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useMenuOpen } from "@/hooks/use-menu-open";
 import { BILLING_HREF } from "@/lib/plans";
 import type { CurrentUser } from "@/types/dashboard";
@@ -58,24 +59,21 @@ export function UserMenu({ user, organisationName, children, onNavigate }: UserM
   );
 }
 
-/**
- * Placeholder until slice 01 adds the signOut action. It uses aria-disabled because a
- * `disabled` item can't be hovered or focused, so its tooltip would never show.
- */
 function SignOutItem() {
+  const [isPending, startTransition] = useTransition();
+
+  function handleSelect(event: Event) {
+    event.preventDefault(); // keeps the menu open while signing out
+    startTransition(async () => {
+      const result = await signOut();
+      if (result && !result.success) toast.error(result.error);
+    });
+  }
+
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <DropdownMenuItem
-          aria-disabled
-          className="min-h-10 gap-2 opacity-50"
-          onSelect={(event) => event.preventDefault()}
-        >
-          <LogOut aria-hidden />
-          Sign out
-        </DropdownMenuItem>
-      </TooltipTrigger>
-      <TooltipContent side="bottom">Available once auth ships</TooltipContent>
-    </Tooltip>
+    <DropdownMenuItem className="min-h-10 gap-2" disabled={isPending} onSelect={handleSelect}>
+      <LogOut aria-hidden />
+      {isPending ? "Signing out…" : "Sign out"}
+    </DropdownMenuItem>
   );
 }
