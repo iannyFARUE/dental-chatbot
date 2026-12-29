@@ -61,7 +61,7 @@ In Progress
 - [x] Signing up creates exactly one `organisations` row and one `public.users` row with `role = 'owner'`
 - [x] User logs in with verified email → lands on `/dashboard` with org context from `/api/v1/auth/me`
 - [x] Unverified user attempts login → sees "Please verify your email first"
-- [ ] Owner sends invite → invitee receives email → accepts → lands on `/dashboard` as `member`
+- [x] Owner sends invite → invitee receives email → accepts → lands on `/dashboard` as `member`
 - [x] Log out clears the session cookie and redirects to `/auth/login`
 
 **Security**
@@ -82,11 +82,11 @@ In Progress
 
 ### Definition of done
 
-- [ ] All acceptance criteria checked off
+- [x] All acceptance criteria checked off
 - [x] Migration applies cleanly with `npx supabase db reset`
 - [x] FastAPI endpoints tested with Pytest (happy path + key error cases, Supabase mocked)
 - [x] RLS tested with two orgs using real user sessions
-- [ ] Next.js auth flow tested manually end-to-end in dev
+- [x] Next.js auth flow tested manually end-to-end in dev
 - [x] `npm run build` and `npm run lint` pass
 - [ ] Deployed to Vercel + Railway with env vars set
 - [x] No `console.log` or `print` of tokens or passwords anywhere in the codebase
@@ -95,8 +95,9 @@ In Progress
 
 <!-- Any extra notes -->
 
-- **Progress:** built and passing against local Supabase. Remaining: a real invite email through Resend
-  (tested with a stand-in so far), the hosted Supabase project settings, and deployment.
+- **Progress:** built, merged to `main`, and tested end-to-end against local Supabase, including a real
+  invite email through Resend (2026-12-29). Remaining: the hosted Supabase project, a verified email
+  domain, and deployment to Vercel + Railway.
 
 - **Order:** migration first (`supabase init`, then write and apply it), then build the UI.
 - **Sign-up and login don't go through FastAPI.** Server Actions call Supabase directly, so tokens stay

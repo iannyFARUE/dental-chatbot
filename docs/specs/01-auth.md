@@ -572,7 +572,8 @@ project's JWKS once asymmetric signing keys are on. It never uses the shared leg
   Zod validates the same rules on the client, but Supabase is the source of truth.
 - **Auth → URL configuration:** Site URL = `WEB_URL`. Add the Vercel production URL to the redirect allow list.
 - **Auth → SMTP:** use custom SMTP (Resend) before launch. The built-in SMTP is heavily
-  rate-limited and only meant for development.
+  rate-limited and only delivers to the Supabase project's team. New projects (since June 2026) also need
+  custom SMTP or a paid plan to edit email templates, so set it up before the Confirm signup template.
 
 ---
 
@@ -620,7 +621,7 @@ project's JWKS once asymmetric signing keys are on. It never uses the shared leg
 ## Implementation Notes
 
 1. **Migration first.** Write the migration, run `npx supabase db reset` locally (needs Docker)
-   or `npx supabase db push` against the linked project, then build the UI.
+   or `npx supabase db push --remote` against the linked project, then build the UI.
 2. **Slug race.** Two simultaneous sign-ups with the same org name can still collide on the
    `unique` constraint. That sign-up fails with a database error and the user can retry. This is
    acceptable for v1.

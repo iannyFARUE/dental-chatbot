@@ -97,7 +97,7 @@ Target market: dental clinics in the US. The dashboard is built for **non-techni
   /apps
     /web          Next.js — UI, auth flows, dashboard, embed widget
     /api          FastAPI — business logic, RAG pipeline, Claude API calls
-  /supabase       Supabase CLI project: config.toml + migrations/   (not created yet)
+  /supabase       Supabase CLI project: config.jsonc, migrations/, email templates/
   /docs
     /context      Project overview, AI workflow, coding standards, current feature
     /specs        Feature specs (one per slice / phase)
@@ -107,7 +107,7 @@ Target market: dental clinics in the US. The dashboard is built for **non-techni
 ```
 
 Each app has its own `CLAUDE.md` with app-specific patterns, commands and env vars.  
-Planned, not yet created: `/supabase`, `.env.example` files, `apps/api/main.py`, `docker-compose.yml` contents.
+Planned, not yet created: `docker-compose.yml` contents.
 
 ---
 
@@ -225,7 +225,7 @@ acceptance criteria.
 
 | #   | Slice                                     | Spec                            | Status |
 | --- | ----------------------------------------- | ------------------------------- | ------ |
-| 1   | Auth & Organisation Setup                 | docs/specs/01-auth.md           | Next   |
+| 1   | Auth & Organisation Setup                 | docs/specs/01-auth.md           | Built  |
 | 2   | Onboarding — Create Chatbot + Upload Docs | docs/specs/02-onboarding.md     | —      |
 | 3   | RAG Pipeline — Ingest → Embed → Query     | docs/specs/03-rag-pipeline.md   | —      |
 | 4   | Chat Widget — Embeddable iframe/script    | docs/specs/04-chat-widget.md    | —      |
@@ -240,13 +240,13 @@ OAuth / social login, SSO, MFA, dark mode, audit logs, and org deletion.
 
 ## 📌 Status
 
-_Last updated: 2026-12-27_
+_Last updated: 2026-12-29_
 
-- **Done:** dashboard UI phases 1–3. The dashboard home, sidebar, top bar, search palette and menus
-  work on mock data from `apps/web/lib/data/`.
-- **Placeholders:** the chatbots, documents, analytics and settings pages show "Coming soon". Sign out
-  is disabled until slice 01, and the embed snippet is a stand-in until slice 04.
-- **Not started:** the backend. `apps/api` only has its venv and dependencies, and `/supabase` doesn't
-  exist yet.
-- **Next:** slice 01, Auth & Organisation Setup (`docs/specs/01-auth.md`, drafted), starting with
-  `supabase init`.
+- **Done:** dashboard UI phases 1–3.
+- **Slice 01 (auth):** built, merged and tested end-to-end against local Supabase: sign-up, email
+  verification, login, sign out and team invites. The signed-in user and organisation are real data.
+- **Still mock:** the dashboard's stats, chatbots and activity (`apps/web/lib/data/`).
+- **Placeholders:** the chatbots, documents and analytics pages show "Coming soon", and the embed
+  snippet is a stand-in until slice 04.
+- **Next:** finish slice 01 by setting up the hosted Supabase project and deploying, then slice 02
+  (`docs/specs/02-onboarding.md`).

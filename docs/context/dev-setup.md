@@ -35,7 +35,7 @@ npx supabase init                          # once
 npx supabase link --project-ref <ref>      # once
 npx supabase migration new <name>          # new migration
 npx supabase start; npx supabase db reset  # apply locally (needs Docker)
-npx supabase db push                       # apply to the linked project
+npx supabase db push --remote              # apply to the linked project (without --remote: local)
 ```
 
 Never edit a migration that has already been pushed; add a new one.
@@ -57,6 +57,6 @@ Never edit a migration that has already been pushed; add a new one.
 | ----------- | ------------------ | ------------------------------- |
 | `/apps/web` | Vercel             | Push to `main`                  |
 | `/apps/api` | Railway            | Push to `main`                  |
-| Database    | Supabase (managed) | `npx supabase db push` (manual) |
+| Database    | Supabase (managed) | `npx supabase db push --remote` (manual) |
 
 Production URLs are set as environment variables in the Vercel and Railway dashboards.
