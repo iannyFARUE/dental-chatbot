@@ -13,7 +13,7 @@ context in scope.
 <!--  Not Started | In Progress | Completed
 -->
 
-In Progress
+Completed
 
 ## Goals
 
@@ -88,7 +88,7 @@ In Progress
 - [x] RLS tested with two orgs using real user sessions
 - [x] Next.js auth flow tested manually end-to-end in dev
 - [x] `npm run build` and `npm run lint` pass
-- [ ] Deployed to Vercel + Railway with env vars set
+- [x] Deployed to Vercel + Railway with env vars set
 - [x] No `console.log` or `print` of tokens or passwords anywhere in the codebase
 
 ## Notes
@@ -96,8 +96,12 @@ In Progress
 <!-- Any extra notes -->
 
 - **Progress:** built, merged to `main`, and tested end-to-end against local Supabase, including a real
-  invite email through Resend (2026-12-29). Remaining: the hosted Supabase project, a verified email
-  domain, and deployment to Vercel + Railway.
+  invite email through Resend (2026-12-29). Deployed to Vercel + Railway with hosted Supabase, and
+  tested end-to-end there.
+- **Before launch:** a verified email domain in Resend (until then, real clinics can't receive emails)
+  and password reset (slice 1b).
+- **Don't run `supabase config push` as is:** `supabase/config.jsonc` has the local `site_url` and a
+  limit of 2 emails an hour, which would overwrite the hosted settings.
 
 - **Order:** migration first (`supabase init`, then write and apply it), then build the UI.
 - **Sign-up and login don't go through FastAPI.** Server Actions call Supabase directly, so tokens stay
@@ -132,3 +136,8 @@ In Progress
   feed, search palette (Ctrl/⌘+K), notifications menu, user menu, plan tiers in `lib/plans.ts` and a
   skip link, plus an accessibility and responsive pass (Lighthouse accessibility 100). Added `cmdk`
   through shadcn's `command`. Sign out stays disabled until slice 01.
+- **2026-12-29: Slice 01, Auth & Organisation Setup.** Added sign-up with email verification, login,
+  sign out and team invites, with one organisation per clinic and RLS on every table. Created the
+  Supabase project (migration, auth settings, email template) and the FastAPI backend (`/me`, `/invite`,
+  `/accept-invite`). The dashboard now shows the real user and organisation. Deployed to Vercel, Railway
+  and hosted Supabase.

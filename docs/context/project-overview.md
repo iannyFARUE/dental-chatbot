@@ -225,8 +225,8 @@ acceptance criteria.
 
 | #   | Slice                                     | Spec                            | Status |
 | --- | ----------------------------------------- | ------------------------------- | ------ |
-| 1   | Auth & Organisation Setup                 | docs/specs/01-auth.md           | Built  |
-| 2   | Onboarding — Create Chatbot + Upload Docs | docs/specs/02-onboarding.md     | —      |
+| 1   | Auth & Organisation Setup                 | docs/specs/01-auth.md           | Done   |
+| 2   | Onboarding — Create Chatbot + Upload Docs | docs/specs/02-onboarding.md     | Next   |
 | 3   | RAG Pipeline — Ingest → Embed → Query     | docs/specs/03-rag-pipeline.md   | —      |
 | 4   | Chat Widget — Embeddable iframe/script    | docs/specs/04-chat-widget.md    | —      |
 | 5   | Stripe Billing — Plans + Usage Gates      | docs/specs/05-stripe-billing.md | —      |
@@ -243,10 +243,10 @@ OAuth / social login, SSO, MFA, dark mode, audit logs, and org deletion.
 _Last updated: 2026-12-29_
 
 - **Done:** dashboard UI phases 1–3.
-- **Slice 01 (auth):** built, merged and tested end-to-end against local Supabase: sign-up, email
+- **Slice 01 (auth):** done, and live on Vercel, Railway and hosted Supabase: sign-up, email
   verification, login, sign out and team invites. The signed-in user and organisation are real data.
 - **Still mock:** the dashboard's stats, chatbots and activity (`apps/web/lib/data/`).
 - **Placeholders:** the chatbots, documents and analytics pages show "Coming soon", and the embed
   snippet is a stand-in until slice 04.
-- **Next:** finish slice 01 by setting up the hosted Supabase project and deploying, then slice 02
-  (`docs/specs/02-onboarding.md`).
+- **Before launch:** a verified email domain in Resend, and password reset (slice 1b).
+- **Next:** slice 02, Onboarding (`docs/specs/02-onboarding.md`).
