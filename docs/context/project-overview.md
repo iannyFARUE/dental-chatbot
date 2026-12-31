@@ -226,8 +226,8 @@ acceptance criteria.
 | #   | Slice                                     | Spec                            | Status |
 | --- | ----------------------------------------- | ------------------------------- | ------ |
 | 1   | Auth & Organisation Setup                 | docs/specs/01-auth.md           | Done   |
-| 2   | Onboarding — Create Chatbot + Upload Docs | docs/specs/02-onboarding.md     | Next   |
-| 3   | RAG Pipeline — Ingest → Embed → Query     | docs/specs/03-rag-pipeline.md   | —      |
+| 2   | Onboarding — Create Chatbot + Upload Docs | docs/specs/02-onboarding.md     | Done   |
+| 3   | RAG Pipeline — Ingest → Embed → Query     | docs/specs/03-rag-pipeline.md   | Next   |
 | 4   | Chat Widget — Embeddable iframe/script    | docs/specs/04-chat-widget.md    | —      |
 | 5   | Stripe Billing — Plans + Usage Gates      | docs/specs/05-stripe-billing.md | —      |
 | 6   | Analytics Dashboard                       | docs/specs/06-analytics.md      | —      |
@@ -240,13 +240,15 @@ OAuth / social login, SSO, MFA, dark mode, audit logs, and org deletion.
 
 ## 📌 Status
 
-_Last updated: 2026-12-29_
+_Last updated: 2026-12-30_
 
 - **Done:** dashboard UI phases 1–3.
 - **Slice 01 (auth):** done, and live on Vercel, Railway and hosted Supabase: sign-up, email
   verification, login, sign out and team invites. The signed-in user and organisation are real data.
-- **Still mock:** the dashboard's stats, chatbots and activity (`apps/web/lib/data/`).
-- **Placeholders:** the chatbots, documents and analytics pages show "Coming soon", and the embed
-  snippet is a stand-in until slice 04.
+- **Slice 02 (onboarding):** done and live: chatbots, document uploads to private storage, and plan
+  limits. Documents stay at status `uploaded` until slice 03 processes them.
+- **No data yet:** conversations, response time, recent activity and notifications show empty states.
+- **Placeholders:** the documents and analytics pages show "Coming soon", and each chatbot's Overview
+  and Embed Code tabs are stand-ins until slice 04.
 - **Before launch:** a verified email domain in Resend, and password reset (slice 1b).
-- **Next:** slice 02, Onboarding (`docs/specs/02-onboarding.md`).
+- **Next:** slice 03, RAG Pipeline (`docs/specs/03-rag-pipeline.md`, not written yet).

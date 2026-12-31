@@ -40,6 +40,9 @@ npx supabase db push --remote              # apply to the linked project (withou
 
 Never edit a migration that has already been pushed; add a new one.
 
+**Don't run `npx supabase config push` as is.** `supabase/config.jsonc` has the local `site_url` and a limit
+of 2 emails an hour, which would overwrite the hosted settings and break live verification links.
+
 ---
 
 ## Testing

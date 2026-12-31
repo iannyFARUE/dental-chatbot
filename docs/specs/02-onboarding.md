@@ -1,7 +1,7 @@
 # Spec 02 — Onboarding: Create Chatbot & Upload Documents
 
 **Slice:** 2 of 6
-**Status:** In progress (built; not deployed)
+**Status:** Done
 **Last updated:** 2026-12-30
 **Depends on:** 01-auth (authenticated user + org context)
 **Blocks:** 03-rag-pipeline (consumes documents at status `uploaded`)
