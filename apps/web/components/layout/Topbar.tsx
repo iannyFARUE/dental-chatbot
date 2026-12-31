@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { unstable_rethrow } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { CommandMenu } from "@/components/layout/CommandMenu";
 import { CurrentDate } from "@/components/layout/CurrentDate";
@@ -10,9 +11,10 @@ import { UserAvatar } from "@/components/layout/UserAvatar";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { getChatbots, getNotifications } from "@/lib/data/dashboard";
+import { getChatbots } from "@/lib/data/chatbots";
+import { getNotifications } from "@/lib/data/dashboard";
 import { canUpgrade } from "@/lib/plans";
-import type { CurrentUser, Organisation } from "@/types/dashboard";
+import type { Chatbot, CurrentUser, Organisation } from "@/types/dashboard";
 
 interface TopbarProps {
   user: CurrentUser;
@@ -49,7 +51,13 @@ export function Topbar({ user, organisation }: TopbarProps) {
 }
 
 async function SearchPalette({ showUpgrade }: { showUpgrade: boolean }) {
-  const chatbots = await getChatbots();
+  let chatbots: Chatbot[] = [];
+  try {
+    chatbots = await getChatbots();
+  } catch (error) {
+    unstable_rethrow(error);
+    // Search still finds pages and actions, so don't take down the dashboard.
+  }
   return <CommandMenu chatbots={chatbots.map(({ id, name }) => ({ id, name }))} showUpgrade={showUpgrade} />;
 }
 

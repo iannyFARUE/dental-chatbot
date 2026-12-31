@@ -17,14 +17,13 @@ export interface Organisation {
 
 export type ChatbotStatus = "active" | "draft";
 
+/** A chatbot as listed in the grid and search. */
 export interface Chatbot {
   id: string;
   name: string;
-  description: string;
   status: ChatbotStatus;
-  conversationCount: number;
   documentCount: number;
-  conversationTrend: number[]; // last 7 days, oldest first
+  createdAt: string; // ISO timestamp
 }
 
 export interface StatDelta {
@@ -36,8 +35,8 @@ export interface StatDelta {
 export interface DashboardStat {
   key: "chatbots" | "conversations" | "responseTime" | "documents";
   label: string;
-  value: string; // already formatted: "641", "1.2s"
-  delta: StatDelta;
+  value: string; // already formatted: "641", "1.2s", or "—" when there's no data yet
+  delta?: StatDelta;
 }
 
 export interface ActivityItem {

@@ -20,7 +20,6 @@ export function StatsGridSkeleton() {
             </div>
             <Skeleton className="size-9 rounded-lg" />
           </div>
-          <Skeleton className="h-4 w-32" />
         </Card>
       ))}
     </div>

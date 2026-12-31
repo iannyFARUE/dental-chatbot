@@ -50,8 +50,7 @@ packages are added by the slices that need them. Do **not** install
       /chatbots
         page.tsx             ← list of org's chatbots
         /[id]
-          page.tsx           ← chatbot detail + embed code
-          /settings/page.tsx
+          page.tsx           ← chatbot tabs: overview, documents, settings, embed code (?tab=)
       /documents
         page.tsx             ← uploaded docs per chatbot
       /analytics

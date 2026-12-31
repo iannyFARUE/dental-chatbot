@@ -1,6 +1,6 @@
 import { ChatbotCard } from "@/components/chatbot/ChatbotCard";
 import { ChatbotEmptyState } from "@/components/chatbot/ChatbotEmptyState";
-import { getChatbots } from "@/lib/data/dashboard";
+import { getChatbots } from "@/lib/data/chatbots";
 
 export async function ChatbotGrid() {
   const chatbots = await getChatbots();

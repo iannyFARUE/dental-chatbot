@@ -56,63 +56,65 @@ In Progress
 
 **Chatbots**
 
-- [ ] User creates a chatbot with only a name; defaults fill the rest
-- [ ] Slug is generated from the name; collisions within the org get `-2`, `-3`
-- [ ] Renaming a chatbot does not change its slug
-- [ ] Grid shows only the caller's org's chatbots, with correct document counts
-- [ ] Settings tab edits name, welcome message, colour and language, and persists
-- [ ] Sending `status`, `org_id` or `slug` in a PATCH body returns `422`
-- [ ] A blank name, or `null` for any field, returns `422`
-- [ ] Owner can delete a chatbot; its documents and storage objects are gone
-- [ ] Member attempting to delete a chatbot gets `403 forbidden`
+- [x] User creates a chatbot with only a name; defaults fill the rest
+- [x] Slug is generated from the name; collisions within the org get `-2`, `-3`
+- [x] Renaming a chatbot does not change its slug
+- [x] Grid shows only the caller's org's chatbots, with correct document counts
+- [x] Settings tab edits name, welcome message, colour and language, and persists
+- [x] Sending `status`, `org_id` or `slug` in a PATCH body returns `422`
+- [x] A blank name, or `null` for any field, returns `422`
+- [x] Owner can delete a chatbot; its documents and storage objects are gone
+- [x] Member attempting to delete a chatbot gets `403 forbidden`
 
 **Documents**
 
-- [ ] PDF, TXT and DOCX under 10 MB upload successfully and appear with status `uploaded`
-- [ ] File over 10 MB returns `413` and shows a readable message
-- [ ] A body far over the limit is rejected before it is fully read, with or without a valid pass
-- [ ] Empty file returns `400`
-- [ ] `.exe` renamed to `.pdf` returns `415` (content check, not extension only)
-- [ ] Same file uploaded twice to one chatbot returns `409`; allowed in a second chatbot
-- [ ] Multi-file upload shows per-file progress and one failure does not block the rest
-- [ ] Deleting a document removes the row and the storage object
-- [ ] Download URL works, uses the original filename, and expires
+- [x] PDF, TXT and DOCX under 10 MB upload successfully and appear with status `uploaded`
+- [x] File over 10 MB returns `413` and shows a readable message
+- [x] A body far over the limit is rejected before it is fully read, with or without a valid pass
+- [x] Empty file returns `400`
+- [x] `.exe` renamed to `.pdf` returns `415` (content check, not extension only)
+- [x] Same file uploaded twice to one chatbot returns `409`; allowed in a second chatbot
+- [x] Multi-file upload shows per-file progress and one failure does not block the rest
+- [x] Deleting a document removes the row and the storage object
+- [x] Download URL works, uses the original filename, and expires
 
 **Plan limits**
 
-- [ ] On `free`, creating a second chatbot returns `403 plan_limit_reached` and the UI shows the banner
-- [ ] On `free`, uploading a 4th document to one chatbot returns `403 plan_limit_reached`
-- [ ] Changing `plan_tier` in the DB changes the limits with no code change
+- [x] On `free`, creating a second chatbot returns `403 plan_limit_reached` and the UI shows the banner
+- [x] On `free`, uploading a 4th document to one chatbot returns `403 plan_limit_reached`
+- [x] Changing `plan_tier` in the DB changes the limits with no code change
 
 **Security**
 
-- [ ] Two-org test: org B cannot read, update, delete or upload to org A's chatbots or documents. API calls return `404`; Supabase reads return no rows
-- [ ] Every query in the API filters by `org_id`; there is no endpoint that accepts `org_id` from the client
-- [ ] No access or refresh token reaches browser code; an upload pass can't be used on any other endpoint
-- [ ] An expired or tampered upload pass returns `401`
-- [ ] Storage bucket is private; a direct object URL returns an error without a signed token
-- [ ] Original filename never appears in a storage path
+- [x] Two-org test: org B cannot read, update, delete or upload to org A's chatbots or documents. API calls return `404`; Supabase reads return no rows
+- [x] Every query in the API filters by `org_id`; there is no endpoint that accepts `org_id` from the client
+- [x] No access or refresh token reaches browser code; an upload pass can't be used on any other endpoint
+- [x] An expired or tampered upload pass returns `401`
+- [x] Storage bucket is private; a direct object URL returns an error without a signed token
+- [x] Original filename never appears in a storage path
 
 **UX**
 
-- [ ] Loading, empty and error states exist for the grid and the Documents tab
-- [ ] Dashboard home shows real Total Chatbots and Documents counts
-- [ ] No mock data is left on the dashboard, in search or in notifications
+- [x] Loading, empty and error states exist for the grid and the Documents tab
+- [x] Dashboard home shows real Total Chatbots and Documents counts
+- [x] No mock data is left on the dashboard, in search or in notifications
 
 ### Definition of done
 
-- [ ] All acceptance criteria checked off
+- [x] All acceptance criteria checked off
 - [ ] Migration applied locally and to the hosted project (`npx supabase db push --remote`) before merging
-- [ ] Pytest passes for `test_chatbots.py` and `test_documents.py`
+- [x] Pytest passes for `test_chatbots.py` and `test_documents.py`
 - [ ] Two-org isolation test run manually against the deployed app, not just locally
 - [ ] A real 8 MB PDF uploaded successfully on the deployed stack (confirms Railway and Vercel limits are not in the way)
 - [ ] `docs/specs/02-onboarding.md` status changed to Done and the roadmap in `docs/context/project-overview.md` updated
-- [ ] No file contents, signed URLs or upload passes logged anywhere
+- [x] No file contents, signed URLs or upload passes logged anywhere
 
 ## Notes
 
 <!-- Any extra notes -->
 
+- **Progress:** built and tested end-to-end against local Supabase (2026-12-30). Remaining: the
+  Railway secret, the hosted migration, merging, and the checks on the deployed app.
 - **Before merging:** add `UPLOAD_PASS_SECRET` to Railway and push the migration to the hosted project.
   Merging to `main` deploys both apps.
 - **Access tokens stay out of the browser.** Uploads use a 5-minute upload pass instead.

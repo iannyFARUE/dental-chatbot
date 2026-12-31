@@ -4,6 +4,7 @@ import os
 os.environ["SUPABASE_URL"] = "http://supabase.test"
 os.environ["SUPABASE_SERVICE_ROLE_KEY"] = "test-key"
 os.environ["RESEND_API_KEY"] = "test-key"
+os.environ["UPLOAD_PASS_SECRET"] = "test-upload-pass-secret-of-32-chars-or-more"
 os.environ["WEB_URL"] = "http://web.test"
 
 from types import SimpleNamespace
@@ -30,7 +31,9 @@ class FakeSupabase:
         )
         self.rpc = MagicMock()
         self.rpc.return_value.execute.return_value.data = False
-        self.tables = {"users": self._table(), "invites": self._table()}
+        self.tables = {name: self._table() for name in ("users", "invites", "chatbots", "documents")}
+        self.storage = MagicMock()
+        self.bucket = self.storage.from_.return_value
         self.set_role("owner")
 
     @staticmethod
@@ -40,6 +43,9 @@ class FakeSupabase:
             query = getattr(table, operation).return_value
             for step in ("eq", "lt", "limit"):
                 getattr(query, step).return_value = query
+            if operation != "insert":  # nothing matches unless a test says so
+                query.execute.return_value.data = []
+                query.execute.return_value.count = 0
         return table
 
     def table(self, name: str) -> MagicMock:

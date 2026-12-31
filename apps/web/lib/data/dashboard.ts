@@ -1,20 +1,16 @@
-import { connection } from "next/server";
 import { getMe } from "@/lib/data/auth";
-import {
-  createMockActivity,
-  createMockNotifications,
-  MOCK_CHATBOTS,
-  MOCK_DASHBOARD_STATS,
-} from "@/lib/mock/dashboard";
+import { getChatbots } from "@/lib/data/chatbots";
 import { getInitials, getShortName } from "@/lib/names";
+import { formatNumber } from "@/lib/utils";
 import type {
   ActivityItem,
-  Chatbot,
   CurrentUser,
   DashboardStat,
   Notification,
   Organisation,
 } from "@/types/dashboard";
+
+const NO_DATA = "—";
 
 export async function getCurrentUser(): Promise<CurrentUser> {
   const me = await getMe();
@@ -34,25 +30,24 @@ export async function getOrganisation(): Promise<Organisation> {
   return { id: org.id, name: org.name, planTier: org.plan_tier };
 }
 
-// Everything below is mock-backed for now. The signatures match the future Supabase reads.
-
+/** Conversations and response time have no data until the chat widget (slice 04). */
 export async function getDashboardStats(): Promise<DashboardStat[]> {
-  return MOCK_DASHBOARD_STATS;
+  const chatbots = await getChatbots();
+  const documentCount = chatbots.reduce((total, chatbot) => total + chatbot.documentCount, 0);
+  return [
+    { key: "chatbots", label: "Total chatbots", value: formatNumber(chatbots.length) },
+    { key: "conversations", label: "Conversations this month", value: NO_DATA },
+    { key: "responseTime", label: "Avg. response time", value: NO_DATA },
+    { key: "documents", label: "Documents uploaded", value: formatNumber(documentCount) },
+  ];
 }
 
-export async function getChatbots(): Promise<Chatbot[]> {
-  return MOCK_CHATBOTS;
+/** Newest first. Empty until the chat widget (slice 04) records conversations. */
+export async function getRecentActivity(): Promise<ActivityItem[]> {
+  return [];
 }
 
-// The time-based mocks wait for a request, so "2 min ago" isn't fixed at build time.
-
-/** Newest first. */
-export async function getRecentActivity(limit = 5): Promise<ActivityItem[]> {
-  await connection();
-  return createMockActivity(new Date()).slice(0, limit);
-}
-
+/** Empty until something creates notifications. */
 export async function getNotifications(): Promise<Notification[]> {
-  await connection();
-  return createMockNotifications(new Date());
+  return [];
 }

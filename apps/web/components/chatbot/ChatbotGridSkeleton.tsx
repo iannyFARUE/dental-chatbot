@@ -29,17 +29,9 @@ function ChatbotCardSkeleton() {
           <Skeleton className="h-5 w-16 rounded-full" />
         </div>
       </div>
-      <Skeleton className="h-10 w-4/5" />
-      <div className="mt-auto flex items-end justify-between gap-4">
-        <Skeleton className="h-11 w-36" />
-        <Skeleton className="h-8 w-18" />
-      </div>
-      <Separator />
-      <div className="grid grid-cols-3 gap-1.5 lg:gap-2">
-        <Skeleton className="h-10" />
-        <Skeleton className="h-10" />
-        <Skeleton className="h-10" />
-      </div>
+      <Skeleton className="h-11 w-36" />
+      <Separator className="mt-auto" />
+      <Skeleton className="h-10" />
     </Card>
   );
 }

@@ -8,13 +8,13 @@ from fastapi import HTTPException
 from postgrest.exceptions import APIError
 from supabase import AuthApiError, AuthWeakPasswordError, Client
 
+from core.errors import UNIQUE_VIOLATION
 from models.schemas import AcceptInviteRequest, AcceptInviteResponse
 from services.email_service import send_invite_email
 
 logger = logging.getLogger(__name__)
 
 INVITE_TTL = timedelta(hours=48)
-UNIQUE_VIOLATION = "23505"
 
 
 def hash_token(token: str) -> str:

@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { ApiError, apiClient } from "@/lib/api-client";
+import { fail, failFrom, GENERIC_ERROR, INVALID_INPUT } from "@/lib/action-result";
+import { apiClient } from "@/lib/api-client";
 import { requireAccessToken } from "@/lib/data/auth";
 import { createClient } from "@/lib/supabase-server";
 import {
@@ -17,11 +18,7 @@ import {
 import type { ActionResult } from "@/types/actions";
 import type { components } from "@/types/api";
 
-const GENERIC_ERROR = "Something went wrong. Please try again.";
-const INVALID_INPUT = "Check the form and try again.";
 const RATE_LIMITED = "Too many attempts. Please wait a few minutes and try again.";
-
-const fail = (error: string): ActionResult<never> => ({ success: false, data: null, error });
 
 // redirect() works by throwing, so it always stays outside try/catch.
 
@@ -75,7 +72,7 @@ export async function inviteMember(values: InviteValues): Promise<ActionResult> 
     await apiClient("/api/v1/auth/invite", { method: "POST", token, body: JSON.stringify(parsed.data) });
     return { success: true, data: null, error: null };
   } catch (error) {
-    return fail(error instanceof ApiError ? error.message : GENERIC_ERROR);
+    return failFrom(error);
   }
 }
 
@@ -92,7 +89,7 @@ export async function acceptInvite(values: AcceptInviteValues): Promise<ActionRe
     });
     email = member.email;
   } catch (error) {
-    return fail(error instanceof ApiError ? error.message : GENERIC_ERROR);
+    return failFrom(error);
   }
   return signIn({ email, password });
 }

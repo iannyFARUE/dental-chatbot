@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ChatbotGrid } from "@/components/chatbot/ChatbotGrid";
 import { ChatbotGridSkeleton } from "@/components/chatbot/ChatbotGridSkeleton";
+import { SectionErrorBoundary } from "@/components/common/SectionErrorBoundary";
 import { ViewAllLink } from "@/components/common/ViewAllLink";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { RecentActivity } from "@/components/dashboard/RecentActivity";
@@ -22,9 +23,11 @@ export default function DashboardPage() {
         <h2 id="stats-heading" className="sr-only">
           Clinic stats
         </h2>
-        <Suspense fallback={<StatsGridSkeleton />}>
-          <StatsGrid />
-        </Suspense>
+        <SectionErrorBoundary message="We couldn't load your stats.">
+          <Suspense fallback={<StatsGridSkeleton />}>
+            <StatsGrid />
+          </Suspense>
+        </SectionErrorBoundary>
       </section>
       <section className="flex flex-col gap-4" aria-labelledby="chatbots-heading">
         <div className="flex items-center justify-between gap-4">
@@ -36,9 +39,11 @@ export default function DashboardPage() {
           </div>
           <ViewAllLink href="/dashboard/chatbots" label="chatbots" />
         </div>
-        <Suspense fallback={<ChatbotGridSkeleton />}>
-          <ChatbotGrid />
-        </Suspense>
+        <SectionErrorBoundary message="We couldn't load your chatbots.">
+          <Suspense fallback={<ChatbotGridSkeleton />}>
+            <ChatbotGrid />
+          </Suspense>
+        </SectionErrorBoundary>
       </section>
       <section aria-labelledby="activity-heading">
         <Card className="gap-1 border p-4 shadow-sm ring-0 lg:p-5">

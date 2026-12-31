@@ -1,7 +1,7 @@
 # Spec 02 — Onboarding: Create Chatbot & Upload Documents
 
 **Slice:** 2 of 6
-**Status:** Draft
+**Status:** In progress (built; not deployed)
 **Last updated:** 2026-12-30
 **Depends on:** 01-auth (authenticated user + org context)
 **Blocks:** 03-rag-pipeline (consumes documents at status `uploaded`)
@@ -425,7 +425,7 @@ Default tab after creating a chatbot: `?tab=documents`.
 ### Components (`/components/chatbot/`)
 
 - `ChatbotCard` (exists, change it) — name, status badge, document count, created date, Configure button. Remove the description, conversation count and sparkline. Do **not** render Embed Code or Analytics buttons yet (hide, don't disable).
-- `ChatbotForm` — shared by create and Settings tab. Zod schema + react-hook-form.
+- `ChatbotForm` — shared by create and Settings tab. Zod schema + react-hook-form. Create asks only for a name, so the defaults live in one place (the database); the Settings tab shows every field.
 - `DocumentUploader` — drop zone and file picker, multi-file.
 - `DocumentTable` — filename, size, status badge, uploaded date, download and delete actions.
 - `DeleteChatbotDialog` and `DeleteDocumentDialog` — confirm dialogs. The chatbot dialog requires typing the chatbot name.
