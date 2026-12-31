@@ -46,7 +46,7 @@ Full details: `docs/specs/01-auth.md`.
 ```mermaid
 flowchart TD
   subgraph Ingest
-    Upload[Upload PDF / TXT] --> Parse[Parse text]
+    Upload[Upload PDF / TXT / DOCX] --> Parse[Parse text]
     Parse --> Chunk[Chunk: 512 tokens, 50 overlap]
     Chunk --> Embed1[Voyage AI embed]
     Embed1 --> Store[(pgvector)]

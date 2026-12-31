@@ -2,18 +2,18 @@
 
 <!-- Feature name and short description   -->
 
-**Slice 01: Auth & Organisation Setup.** A clinic owner can sign up, verify their email, and land on a
-dashboard scoped to their organisation. Every later slice assumes an authenticated user with an org
-context in scope.
+**Slice 02: Onboarding (Create Chatbot & Upload Documents).** A clinic user can create a chatbot,
+configure its basics and upload source documents to it, all org-scoped and plan-limited. It stops at
+storage: no text extraction, embedding or chat.
 
-**Spec:** `docs/specs/01-auth.md` (source of truth for the SQL, code samples and API contracts)
+**Spec:** `docs/specs/02-onboarding.md` (source of truth for the SQL, schemas and API contracts)
 
 ## Status
 
 <!--  Not Started | In Progress | Completed
 -->
 
-Completed
+In Progress
 
 ## Goals
 
@@ -21,105 +21,107 @@ Completed
 
 ### User stories
 
-- **U1:** Clinic owner signs up with email + password
-- **U2:** Clinic owner receives a verification email
-- **U3:** Clinic owner logs in and is redirected to their org dashboard
-- **U4:** Clinic owner invites a team member by email
-- **U5:** Team member accepts an invite and sets a password
-- **U6:** Any user logs out
+- **U1:** Clinic user: create a chatbot with a name
+- **U2:** Clinic user: see all my clinic's chatbots in a grid
+- **U3:** Clinic user: upload PDF, TXT or DOCX files to a chatbot
+- **U4:** Clinic user: see each file's upload status and clear error messages
+- **U5:** Clinic user: delete a document
+- **U6:** Clinic user: edit name, welcome message, colour and language
+- **U7:** Clinic owner: delete a chatbot and all its documents
+- **U8:** Clinic user: be told clearly when I hit my plan limit
+- **U9:** Team member: see and manage the same chatbots as the owner
 
 ### Scope
 
-**Database** (one migration, `auth_and_orgs`)
+**Database** (one migration, `chatbots_documents`)
 
-- Tables `organisations`, `users` and `invites`, with indexes
-- `private` schema helpers: `current_org_id()`, `unique_org_slug()`
-- `handle_new_user()` trigger on `auth.users`: creates the org and profile, or accepts an invite, in
-  the same transaction as sign-up
-- RLS on every table; members can only read their own org and its users
+- Tables `chatbots` and `documents`, with RLS, grants, and slug and `updated_at` triggers
+- Private `documents` storage bucket
+
+**API** (`apps/api`, under `/api/v1`)
+
+- `POST /chatbots`, `PATCH /chatbots/{id}`, `DELETE /chatbots/{id}` (owner only)
+- `POST /documents/upload-pass`, `POST /documents`, `GET /documents/{id}/download-url`,
+  `DELETE /documents/{id}`
+- Plan limits in `core/plans.py`, `{code, message, limit}` errors, body size limit, CORS on `500`s
 
 **Web** (`apps/web`)
 
-- Pages: `/auth/signup`, `/auth/login`, `/auth/verify-email`, `/auth/accept-invite`
-- `/auth/confirm` route handler (`verifyOtp`)
-- Server Actions `signUp`, `signIn`, `signOut` in `actions/auth.ts`, validated with Zod
-- Supabase server client: `lib/supabase-server.ts` (no browser client; session cookies are httpOnly)
-- Invite form on `/dashboard/settings`, owners only
-- `proxy.ts` for session refresh and route protection; `dashboard/layout.tsx` re-checks the user
-
-**API** (`apps/api`, under `/api/v1/auth/`)
-
-- `GET /me`: current user + org
-- `POST /invite`: owner only; emails a 48h invite link through Resend
-- `POST /accept-invite`: creates the member account from an invite token
+- Chatbot grid, create form, and chatbot page with Overview, Documents, Settings and Embed Code tabs
+- Reads from Supabase under RLS; writes through Server Actions; uploads from the browser with an
+  upload pass
+- Real chatbot and document stats; the remaining dashboard mock data removed
 
 ### Acceptance criteria
 
-**Happy path**
+**Chatbots**
 
-- [x] User signs up → receives verification email → clicks link → lands on `/dashboard`
-- [x] Signing up creates exactly one `organisations` row and one `public.users` row with `role = 'owner'`
-- [x] User logs in with verified email → lands on `/dashboard` with org context from `/api/v1/auth/me`
-- [x] Unverified user attempts login → sees "Please verify your email first"
-- [x] Owner sends invite → invitee receives email → accepts → lands on `/dashboard` as `member`
-- [x] Log out clears the session cookie and redirects to `/auth/login`
+- [ ] User creates a chatbot with only a name; defaults fill the rest
+- [ ] Slug is generated from the name; collisions within the org get `-2`, `-3`
+- [ ] Renaming a chatbot does not change its slug
+- [ ] Grid shows only the caller's org's chatbots, with correct document counts
+- [ ] Settings tab edits name, welcome message, colour and language, and persists
+- [ ] Sending `status`, `org_id` or `slug` in a PATCH body returns `422`
+- [ ] A blank name, or `null` for any field, returns `422`
+- [ ] Owner can delete a chatbot; its documents and storage objects are gone
+- [ ] Member attempting to delete a chatbot gets `403 forbidden`
+
+**Documents**
+
+- [ ] PDF, TXT and DOCX under 10 MB upload successfully and appear with status `uploaded`
+- [ ] File over 10 MB returns `413` and shows a readable message
+- [ ] A body far over the limit is rejected before it is fully read, with or without a valid pass
+- [ ] Empty file returns `400`
+- [ ] `.exe` renamed to `.pdf` returns `415` (content check, not extension only)
+- [ ] Same file uploaded twice to one chatbot returns `409`; allowed in a second chatbot
+- [ ] Multi-file upload shows per-file progress and one failure does not block the rest
+- [ ] Deleting a document removes the row and the storage object
+- [ ] Download URL works, uses the original filename, and expires
+
+**Plan limits**
+
+- [ ] On `free`, creating a second chatbot returns `403 plan_limit_reached` and the UI shows the banner
+- [ ] On `free`, uploading a 4th document to one chatbot returns `403 plan_limit_reached`
+- [ ] Changing `plan_tier` in the DB changes the limits with no code change
 
 **Security**
 
-- [x] `/dashboard/*` redirects to `/auth/login` when there is no user, both in proxy and in the dashboard layout
-- [x] No access or refresh token appears in any JSON response, `localStorage` or client JS
-- [x] `SUPABASE_SERVICE_ROLE_KEY` is never returned in any API response or exposed via `NEXT_PUBLIC_*`
-- [x] Invite tokens are stored only as hashes
-- [x] RLS prevents cross-org reads. Test with two orgs using each user's own session (not the service role).
-- [x] `private.*` functions can't be called through the Supabase Data API
+- [ ] Two-org test: org B cannot read, update, delete or upload to org A's chatbots or documents. API calls return `404`; Supabase reads return no rows
+- [ ] Every query in the API filters by `org_id`; there is no endpoint that accepts `org_id` from the client
+- [ ] No access or refresh token reaches browser code; an upload pass can't be used on any other endpoint
+- [ ] An expired or tampered upload pass returns `401`
+- [ ] Storage bucket is private; a direct object URL returns an error without a signed token
+- [ ] Original filename never appears in a storage path
 
-**Edge cases**
+**UX**
 
-- [x] Signing up with an already-registered email shows the same "check your inbox" screen (no enumeration, no 500)
-- [x] Org slug collision (two orgs with the same name) → `-2`, `-3` etc.
-- [x] Inviting an email that is already in the org, or already has a pending invite, returns 409
-- [x] An expired or already-used invite token returns 410
+- [ ] Loading, empty and error states exist for the grid and the Documents tab
+- [ ] Dashboard home shows real Total Chatbots and Documents counts
+- [ ] No mock data is left on the dashboard, in search or in notifications
 
 ### Definition of done
 
-- [x] All acceptance criteria checked off
-- [x] Migration applies cleanly with `npx supabase db reset`
-- [x] FastAPI endpoints tested with Pytest (happy path + key error cases, Supabase mocked)
-- [x] RLS tested with two orgs using real user sessions
-- [x] Next.js auth flow tested manually end-to-end in dev
-- [x] `npm run build` and `npm run lint` pass
-- [x] Deployed to Vercel + Railway with env vars set
-- [x] No `console.log` or `print` of tokens or passwords anywhere in the codebase
+- [ ] All acceptance criteria checked off
+- [ ] Migration applied locally and to the hosted project (`npx supabase db push --remote`) before merging
+- [ ] Pytest passes for `test_chatbots.py` and `test_documents.py`
+- [ ] Two-org isolation test run manually against the deployed app, not just locally
+- [ ] A real 8 MB PDF uploaded successfully on the deployed stack (confirms Railway and Vercel limits are not in the way)
+- [ ] `docs/specs/02-onboarding.md` status changed to Done and the roadmap in `docs/context/project-overview.md` updated
+- [ ] No file contents, signed URLs or upload passes logged anywhere
 
 ## Notes
 
 <!-- Any extra notes -->
 
-- **Progress:** built, merged to `main`, and tested end-to-end against local Supabase, including a real
-  invite email through Resend (2026-12-29). Deployed to Vercel + Railway with hosted Supabase, and
-  tested end-to-end there.
-- **Before launch:** a verified email domain in Resend (until then, real clinics can't receive emails)
-  and password reset (slice 1b).
+- **Before merging:** add `UPLOAD_PASS_SECRET` to Railway and push the migration to the hosted project.
+  Merging to `main` deploys both apps.
+- **Access tokens stay out of the browser.** Uploads use a 5-minute upload pass instead.
+- **FastAPI uses the service role, which bypasses RLS**, so every query must filter by `org_id`.
+- **To remove:** the placeholder page `/dashboard/chatbots/[id]/settings` (approved 2026-12-30).
 - **Don't run `supabase config push` as is:** `supabase/config.jsonc` has the local `site_url` and a
   limit of 2 emails an hour, which would overwrite the hosted settings.
-
-- **Order:** migration first (`supabase init`, then write and apply it), then build the UI.
-- **Sign-up and login don't go through FastAPI.** Server Actions call Supabase directly, so tokens stay
-  in cookies.
-- **Use `getUser()`, not `getSession()`**, for auth checks; `getSession()` doesn't verify the token.
-- **FastAPI uses the service role, which bypasses RLS**, so every query must filter by `org_id`.
-- **FastAPI auth:** use the shared `get_current_user` in `apps/api/core/dependencies.py`. No
-  `SUPABASE_JWT_SECRET`.
-- **Cache Components:** anything that reads the session is dynamic. Wrap it in `<Suspense>` and keep it
-  out of `"use cache"` scopes.
-- **Slug race:** two simultaneous sign-ups with the same org name can collide and one fails. Acceptable
-  for v1; the user can retry.
-- **Supabase settings:** "Confirm email" on, password policy (min 8, lowercase, uppercase, digits), Site
-  URL and redirect allow list, and the Confirm signup template link pointed at `/auth/confirm`. Custom
-  SMTP (Resend) before launch.
-- **Env vars:** listed in the spec for `apps/web/.env.local` and `apps/api/.env`.
-- **Out of scope:** OAuth, SSO/SAML, password reset (slice 1b, before launch), MFA, audit logs, org
-  deletion / user removal, editing profile or org name.
+- **Still open from slice 01, before launch:** a verified email domain in Resend and password reset
+  (slice 1b).
 
 ## History
 

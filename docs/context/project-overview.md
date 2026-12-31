@@ -52,7 +52,7 @@ Target market: dental clinics in the US. The dashboard is built for **non-techni
 
 ### C) Documents
 
-- Upload FAQs, policies and service menus (PDF / TXT, max 10 MB)
+- Upload FAQs, policies and service menus (PDF / TXT / DOCX, max 10 MB)
 - Uploaded documents are parsed, chunked and embedded automatically
 
 ### D) Chat Widget
@@ -137,8 +137,8 @@ Diagrams for the system, auth flow and RAG flow are in `architecture.md`.
 | `organisations`          | One per clinic; name, slug, `plan_tier`          | `01-auth.md`             |
 | `users`                  | Profile per `auth.users` row; `org_id`, `role`   | `01-auth.md`             |
 | `invites`                | Pending team invites (hashed tokens, 48h expiry) | `01-auth.md`             |
-| `chatbots`               | Chatbots per org                                 | slice 02 (planned)       |
-| `documents`              | Uploaded files per chatbot                       | slice 02 (planned)       |
+| `chatbots`               | Chatbots per org                                 | `02-onboarding.md`       |
+| `documents`              | Uploaded files per chatbot                       | `02-onboarding.md`       |
 | document chunks          | Text chunks + embeddings (pgvector)              | slice 03 (planned)       |
 | conversations / messages | Widget chats, for analytics and activity         | slices 04 / 06 (planned) |
 
