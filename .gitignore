@@ -1,6 +1,7 @@
 # ---------- Environment / secrets ----------
 .env
 .env.*
+env.prod
 !.env.example
 
 # ---------- Node / Next.js (apps/web) ----------
