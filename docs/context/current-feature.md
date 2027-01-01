@@ -46,5 +46,5 @@ Not Started
   dashboard's mock data is gone. Deployed to Vercel, Railway and hosted Supabase.
 - **2027-01-01: Landing Page.** Replaced the placeholder at `/` with a static page for clinic owners: hero with
   an example chat, how it works, features, safety, FAQ and sign-up links, plus an early access note that slice 4
-  removes. Added a shared `Logo`, link preview image, sitemap, robots rules and a new favicon. Still to check once
-  deployed: Lighthouse scores and the link preview.
+  removes. Added a shared `Logo`, link preview image, sitemap, robots rules and a new favicon. Deployed to
+  Vercel, with Lighthouse scores of 100 in every category on mobile and desktop.

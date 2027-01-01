@@ -220,13 +220,11 @@ definition of done.
 
 ### Quality
 
-The two unchecked items need the deployed site, so check them after the merge.
-
 - [x] No sideways scrolling at 360px, 768px and 1280px
 - [x] One `h1`, headings in order, full keyboard use and visible focus
 - [x] Text contrast of at least 4.5:1, including on the dark section
-- [ ] Lighthouse on the deployed page: 95+ for Performance, Accessibility, Best Practices and SEO
-- [ ] Sharing the link shows the title, description and image
+- [x] Lighthouse on the deployed page: 95+ for Performance, Accessibility, Best Practices and SEO
+- [x] Sharing the link shows the title, description and image
 - [x] `/` is static in the build output. `npm run lint` and `npm run build` pass
 
 ---
