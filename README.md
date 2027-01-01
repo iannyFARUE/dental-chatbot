@@ -1,4 +1,4 @@
-# ChatClinic
+# DentalBot
 
 An AI chatbot builder for dental clinics. Clinics upload their own documents
 (FAQs, service menus, policies) and embed a chatbot on their website that

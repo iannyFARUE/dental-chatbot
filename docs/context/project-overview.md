@@ -2,7 +2,7 @@
 
 🦷 **AI chatbots for dental clinics**, trained on each clinic's own documents and embedded on their website.
 
-> Product name not final: the app currently uses **ChatClinic**.
+> Product name: **DentalBot**.
 > In code, the name is the `APP_NAME` constant (`apps/web/lib/constants.ts`).
 
 ---
@@ -231,6 +231,12 @@ acceptance criteria.
 | 4   | Chat Widget — Embeddable iframe/script    | docs/specs/04-chat-widget.md    | —      |
 | 5   | Stripe Billing — Plans + Usage Gates      | docs/specs/05-stripe-billing.md | —      |
 | 6   | Analytics Dashboard                       | docs/specs/06-analytics.md      | —      |
+
+### **Marketing**
+
+| Scope        | Spec                         | Status |
+| ------------ | ---------------------------- | ------ |
+| Landing page | `docs/specs/landing-page.md` | Draft  |
 
 ### **Out of scope for v1**
 

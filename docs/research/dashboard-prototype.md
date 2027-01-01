@@ -1,4 +1,4 @@
-Create me a mockup of a dashboard page for a project called ChatClinic
+Create me a mockup of a dashboard page for a project called DentalBot
 that lets dental clinic owners build and manage AI-powered chatbots that
 answer patient questions on their website. Clinics upload documents (FAQs,
 policies, service menus) and the chatbot uses those to respond to visitors.
@@ -12,7 +12,7 @@ policies, service menus) and the chatbot uses those to respond to visitors.
 
 ## Layout
 
-- Fixed collapsible sidebar (dark slate-900) with app logo "ChatClinic"
+- Fixed collapsible sidebar (dark slate-900) with app logo "DentalBot"
   top-left, nav icons with labels, and user avatar + org name at the bottom
 - Top bar with page title left, search bar centre, and notification bell
   - user avatar right
