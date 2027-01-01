@@ -44,3 +44,7 @@ Not Started
   (`core/plans.py`). Files go from the browser straight to FastAPI with a 5-minute upload pass, so access
   tokens stay out of the browser, and are stored in a private Supabase bucket at status `uploaded`. The
   dashboard's mock data is gone. Deployed to Vercel, Railway and hosted Supabase.
+- **2027-01-01: Landing Page.** Replaced the placeholder at `/` with a static page for clinic owners: hero with
+  an example chat, how it works, features, safety, FAQ and sign-up links, plus an early access note that slice 4
+  removes. Added a shared `Logo`, link preview image, sitemap, robots rules and a new favicon. Still to check once
+  deployed: Lighthouse scores and the link preview.

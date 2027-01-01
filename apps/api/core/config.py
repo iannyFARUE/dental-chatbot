@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     supabase_service_role_key: str
     resend_api_key: str
     upload_pass_secret: str = Field(min_length=32)
-    email_from: str = "ChatClinic <onboarding@resend.dev>"
+    email_from: str = "DentalBot <onboarding@resend.dev>"
     web_url: str = "http://localhost:3000"
     app_env: str = "development"
 

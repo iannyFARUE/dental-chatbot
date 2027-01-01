@@ -1,11 +1,11 @@
-# ChatClinic
+# DentalBot
 
 An AI chatbot builder for dental clinics. Clinics upload their own documents
 (FAQs, service menus, policies) and embed a chatbot on their website that
 answers patient questions using retrieval-augmented generation (RAG) over
 those documents, powered by the Claude API.
 
-**Live app:** https://dental-chatbot-teal.vercel.app/auth/login
+**Live app:** https://dental-chatbot-teal.vercel.app/
 **API docs:** https://dental-chatbot-production-dbb6b01f.up.railway.app/docs
 
 > Status: early development. Slices 1 (auth) and 2 (chatbots and document uploads) are deployed. See the roadmap below.
