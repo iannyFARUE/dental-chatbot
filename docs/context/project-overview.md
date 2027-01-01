@@ -236,7 +236,7 @@ acceptance criteria.
 
 | Scope        | Spec                         | Status |
 | ------------ | ---------------------------- | ------ |
-| Landing page | `docs/specs/landing-page.md` | Draft  |
+| Landing page | `docs/specs/landing-page.md` | Done   |
 
 ### **Out of scope for v1**
 
@@ -246,13 +246,14 @@ OAuth / social login, SSO, MFA, dark mode, audit logs, and org deletion.
 
 ## 📌 Status
 
-_Last updated: 2026-12-30_
+_Last updated: 2027-01-01_
 
 - **Done:** dashboard UI phases 1–3.
 - **Slice 01 (auth):** done, and live on Vercel, Railway and hosted Supabase: sign-up, email
   verification, login, sign out and team invites. The signed-in user and organisation are real data.
 - **Slice 02 (onboarding):** done and live: chatbots, document uploads to private storage, and plan
   limits. Documents stay at status `uploaded` until slice 03 processes them.
+- **Landing page:** done: a static page at `/` with an early access note, which slice 04 removes.
 - **No data yet:** conversations, response time, recent activity and notifications show empty states.
 - **Placeholders:** the documents and analytics pages show "Coming soon", and each chatbot's Overview
   and Embed Code tabs are stand-ins until slice 04.

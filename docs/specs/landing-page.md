@@ -1,7 +1,7 @@
 # Spec — Landing Page
 
-**Status:** Draft
-**Last updated:** 2026-12-31
+**Status:** Done
+**Last updated:** 2027-01-01
 **Depends on:** 01-auth (sign-up and login)
 **Blocks:** Nothing. Can be built before or after Slice 3.
 
@@ -206,26 +206,28 @@ definition of done.
 
 ### Content
 
-- [ ] A visitor can tell what the product is and who it's for without scrolling, on a phone and a laptop
-- [ ] Every claim is true today or covered by the early access note
-- [ ] No invented testimonials, numbers, logos or compliance claims
-- [ ] Every link works. There are no `#` placeholders
+- [x] A visitor can tell what the product is and who it's for without scrolling, on a phone and a laptop
+- [x] Every claim is true today or covered by the early access note
+- [x] No invented testimonials, numbers, logos or compliance claims
+- [x] Every link works. There are no `#` placeholders
 
 ### Behaviour
 
-- [ ] **Create free account** opens sign-up, and **Log in** opens login
-- [ ] A signed-in visitor clicking either one lands on the dashboard
-- [ ] Header links scroll to the right section, with its heading visible
-- [ ] The page and FAQ work with JavaScript turned off
+- [x] **Create free account** opens sign-up, and **Log in** opens login
+- [x] A signed-in visitor clicking either one lands on the dashboard
+- [x] Header links scroll to the right section, with its heading visible
+- [x] The page and FAQ work with JavaScript turned off
 
 ### Quality
 
-- [ ] No sideways scrolling at 360px, 768px and 1280px
-- [ ] One `h1`, headings in order, full keyboard use and visible focus
-- [ ] Text contrast of at least 4.5:1, including on the dark section
+The two unchecked items need the deployed site, so check them after the merge.
+
+- [x] No sideways scrolling at 360px, 768px and 1280px
+- [x] One `h1`, headings in order, full keyboard use and visible focus
+- [x] Text contrast of at least 4.5:1, including on the dark section
 - [ ] Lighthouse on the deployed page: 95+ for Performance, Accessibility, Best Practices and SEO
 - [ ] Sharing the link shows the title, description and image
-- [ ] `/` is static in the build output. `npm run lint` and `npm run build` pass
+- [x] `/` is static in the build output. `npm run lint` and `npm run build` pass
 
 ---
 
