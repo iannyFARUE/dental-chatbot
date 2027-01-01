@@ -251,4 +251,4 @@ _Last updated: 2026-12-30_
 - **Placeholders:** the documents and analytics pages show "Coming soon", and each chatbot's Overview
   and Embed Code tabs are stand-ins until slice 04.
 - **Before launch:** a verified email domain in Resend, and password reset (slice 1b).
-- **Next:** slice 03, RAG Pipeline (`docs/specs/03-rag-pipeline.md`, not written yet).
+- **Next:** slice 03, RAG Pipeline (`docs/specs/03-rag-pipeline.md`, draft for review).

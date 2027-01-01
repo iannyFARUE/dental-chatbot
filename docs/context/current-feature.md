@@ -2,7 +2,7 @@
 
 <!-- Feature name and short description   -->
 
-None in progress. Next: slice 03, RAG Pipeline (`docs/specs/03-rag-pipeline.md`, not written yet).
+None in progress. Next: slice 03, RAG Pipeline (`docs/specs/03-rag-pipeline.md`, draft for review).
 
 ## Status
 
